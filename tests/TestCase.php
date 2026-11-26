@@ -40,7 +40,7 @@ abstract class TestCase extends BaseTestCase
     $config = new Config(
       'test-client-id',
       'test-client-secret',
-      'https://api.staging.hylaw.de',
+      'https://tenant.api.staging.hylaw.de',
       'cases:read cases:write',
       10.0,
       null,

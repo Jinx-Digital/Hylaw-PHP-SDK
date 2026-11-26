@@ -52,10 +52,6 @@ final class ApiResponse implements ArrayAccess
     $data = $payload['data'] ?? null;
     $errors = [];
     $error = $payload['error'] ?? null;
-    // shortcut: also reads the old list format (error[0]), drop once HyLaw has switched everywhere
-    if (true === is_array($error) && true === array_is_list($error)) {
-      $error = $error[0] ?? null;
-    }
     if (true === is_array($error)) {
       $errors[] = ApiError::fromArray($error);
     }

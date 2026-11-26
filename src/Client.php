@@ -62,7 +62,7 @@ class Client
     $this->httpClient = new HttpClient($this->config, $authenticator, $guzzleClient);
   }
 
-  public static function create(string $clientId, string $clientSecret, string $baseUrl = Environment::PRODUCTION): self
+  public static function create(string $clientId, string $clientSecret, string $baseUrl): self
   {
     return new self(new Config($clientId, $clientSecret, $baseUrl));
   }

@@ -24,9 +24,9 @@ final class Config
    * @param array<string, mixed> $options
    */
   public function __construct(
-    string $clientId = '',
-    string $clientSecret = '',
-    string $baseUrl = Environment::PRODUCTION,
+    string $clientId,
+    string $clientSecret,
+    string $baseUrl,
     ?string $scope = null,
     float $timeout = 30.0,
     ?TokenCacheInterface $tokenCache = null,
@@ -51,7 +51,7 @@ final class Config
     return new self(
       (string) ($options['clientId'] ?? $options['client_id'] ?? ''),
       (string) ($options['clientSecret'] ?? $options['client_secret'] ?? ''),
-      (string) ($options['baseUrl'] ?? $options['base_url'] ?? Environment::PRODUCTION),
+      (string) ($options['baseUrl'] ?? $options['base_url'] ?? throw new \InvalidArgumentException('HyLaw baseUrl is required, e.g. Environment::production($tenant)')),
       isset($options['scope']) ? (string) $options['scope'] : null,
       (float) ($options['timeout'] ?? 30.0),
       isset($options['tokenCache']) && $options['tokenCache'] instanceof TokenCacheInterface ? $options['tokenCache'] : null,

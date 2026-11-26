@@ -19,12 +19,12 @@ final class ClientTest extends TestCase
 {
   public function testClientInstantiationWithConfig(): void
   {
-    $config = new Config('my-id', 'my-secret', Environment::STAGING);
+    $config = new Config('my-id', 'my-secret', Environment::staging('tenant'));
     $client = new Client($config);
 
     $this->assertSame('my-id', $client->getConfig()->getClientId());
     $this->assertSame('my-secret', $client->getConfig()->getClientSecret());
-    $this->assertSame(Environment::STAGING, $client->getConfig()->getBaseUrl());
+    $this->assertSame(Environment::staging('tenant'), $client->getConfig()->getBaseUrl());
   }
 
   public function testClientInstantiationWithArray(): void
@@ -32,13 +32,13 @@ final class ClientTest extends TestCase
     $client = new Client([
       'clientId' => 'array-id',
       'clientSecret' => 'array-secret',
-      'baseUrl' => Environment::PRODUCTION,
+      'baseUrl' => Environment::production('tenant'),
       'scope' => 'cases:read',
     ]);
 
     $this->assertSame('array-id', $client->getConfig()->getClientId());
     $this->assertSame('array-secret', $client->getConfig()->getClientSecret());
-    $this->assertSame(Environment::PRODUCTION, $client->getConfig()->getBaseUrl());
+    $this->assertSame(Environment::production('tenant'), $client->getConfig()->getBaseUrl());
     $this->assertSame('cases:read', $client->getConfig()->getScope());
   }
 
@@ -53,7 +53,7 @@ final class ClientTest extends TestCase
 
   public function testResourceAccessorsViaProperty(): void
   {
-    $client = new Client(['clientId' => 'id', 'clientSecret' => 'sec']);
+    $client = new Client(['clientId' => 'id', 'clientSecret' => 'sec', 'baseUrl' => Environment::LOCAL]);
 
     $this->assertInstanceOf(ClassificationResource::class, $client->classification);
     $this->assertInstanceOf(CasesResource::class, $client->cases);
@@ -68,7 +68,7 @@ final class ClientTest extends TestCase
 
   public function testResourceMethod(): void
   {
-    $client = new Client(['clientId' => 'id', 'clientSecret' => 'sec']);
+    $client = new Client(['clientId' => 'id', 'clientSecret' => 'sec', 'baseUrl' => Environment::LOCAL]);
 
     $this->assertInstanceOf(CasesResource::class, $client->resource('cases'));
     $this->assertSame($client->cases, $client->resource('cases'));
@@ -76,7 +76,7 @@ final class ClientTest extends TestCase
 
   public function testUnknownResourceThrowsBadMethodCallException(): void
   {
-    $client = new Client(['clientId' => 'id', 'clientSecret' => 'sec']);
+    $client = new Client(['clientId' => 'id', 'clientSecret' => 'sec', 'baseUrl' => Environment::LOCAL]);
 
     $this->expectException(BadMethodCallException::class);
     $client->resource('unknownResource');
@@ -84,8 +84,14 @@ final class ClientTest extends TestCase
 
   public function testUnknownPropertyReturnsNull(): void
   {
-    $client = new Client(['clientId' => 'id', 'clientSecret' => 'sec']);
+    $client = new Client(['clientId' => 'id', 'clientSecret' => 'sec', 'baseUrl' => Environment::LOCAL]);
 
     $this->assertNull($client->unknownProperty);
+  }
+
+  public function testClientWithoutBaseUrlThrows(): void
+  {
+    $this->expectException(\InvalidArgumentException::class);
+    new Client(['clientId' => 'id', 'clientSecret' => 'sec']);
   }
 }

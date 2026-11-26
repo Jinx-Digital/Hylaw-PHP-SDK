@@ -100,8 +100,6 @@ Jeder Mandant hat eigene Hosts (`{tenant}.api.hylaw.de`):
 - `Environment::staging('tenant')` -> `https://tenant.api.staging.hylaw.de`
 - `Environment::LOCAL` -> `http://localhost:8000`
 
-`Environment::STAGING` (`https://api.staging.hylaw.de`) und `Environment::PRODUCTION` sind veraltet. Die alte Staging-Adresse antwortet nur noch bis zum 1. November 2026.
-
 ---
 
 ## Authentifizierung

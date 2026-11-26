@@ -57,7 +57,7 @@ final class AuthTest extends TestCase
     ]));
 
     $guzzle = $this->createMockGuzzleClient([$tokenResponse]);
-    $config = new Config('client-id', 'client-secret', 'https://api.hylaw.de', 'cases:read cases:write', 30.0, null, $guzzle);
+    $config = new Config('client-id', 'client-secret', 'https://tenant.api.hylaw.de', 'cases:read cases:write', 30.0, null, $guzzle);
     $authenticator = new OAuth2Authenticator($config, $guzzle);
 
     $token = $authenticator->getAccessToken();
@@ -142,7 +142,7 @@ final class AuthTest extends TestCase
     ]));
 
     $guzzle = $this->createMockGuzzleClient([$errorResponse]);
-    $config = new Config('bad-id', 'bad-secret', 'https://api.hylaw.de', null, 30.0, null, $guzzle);
+    $config = new Config('bad-id', 'bad-secret', 'https://tenant.api.hylaw.de', null, 30.0, null, $guzzle);
     $authenticator = new OAuth2Authenticator($config, $guzzle);
 
     $this->expectException(AuthenticationException::class);
